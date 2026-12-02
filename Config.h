@@ -14,16 +14,19 @@
 #define PIN_BUZZER 14
 #define PIN_BOMBA  32   // gate do MOSFET / módulo relé
 
-// Calibração do sensor capacitivo (MEDIR no substrato real!)
-// Sensor capacitivo: ADC alto = seco, ADC baixo = molhado
-#define ADC_SECO    3200
-#define ADC_MOLHADO 1400
+// Calibração de 2 pontos (MEDIR no substrato real, ver DOCUMENTACAO.md)
+// Ponto 1: amostra com 50 % de água. Ponto 2: amostra com 85 % de água.
+// Os valores de ADC abaixo são EXEMPLOS: troque pelos seus.
+#define CAL_ADC_1   2600
+#define CAL_UMID_1  50.0f
+#define CAL_ADC_2   1900
+#define CAL_UMID_2  85.0f
 
-// Limites (DEFINIR com referência técnica de Eisenia fetida)
-#define LIM_CRITICO   30.0f   // % abaixo = crítico
-#define LIM_ATENCAO   45.0f   // % abaixo = atenção
-#define BOMBA_LIGA    35.0f   // histerese: liga abaixo
-#define BOMBA_DESLIGA 50.0f   // histerese: desliga acima
+// Limites de umidade do substrato (%) - literatura: ideal 70 a 85 %
+#define LIM_CRITICO   60.0f   // abaixo = crítico
+#define LIM_ATENCAO   70.0f   // abaixo = atenção
+#define BOMBA_LIGA    65.0f   // histerese: liga abaixo
+#define BOMBA_DESLIGA 75.0f   // histerese: desliga acima
 #define BOMBA_HABILITADA false // sem reservatório: mantenha false
 #define BOMBA_MAX_MS  5000UL   // trava de segurança
 

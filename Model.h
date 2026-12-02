@@ -39,8 +39,8 @@ class MediaMovel {
   }
 };
 
-// Conversão ADC -> % de umidade (quantização -> grandeza física)
+// Conversão ADC -> % de umidade por reta de 2 pontos (calibração com amostras conhecidas)
 inline float adcParaPercentual(int adc) {
-  float p = 100.0f * (ADC_SECO - adc) / (float)(ADC_SECO - ADC_MOLHADO);
+  float p = CAL_UMID_1 + (adc - CAL_ADC_1) * (CAL_UMID_2 - CAL_UMID_1) / (float)(CAL_ADC_2 - CAL_ADC_1);
   return constrain(p, 0.0f, 100.0f);
 }
